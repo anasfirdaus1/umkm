@@ -1,26 +1,61 @@
 @import "tailwindcss";
+@plugin "daisyui";
+
+@theme {
+  --font-sans: "Inter", var(--font-inter);
+  --font-serif: "Playfair Display", var(--font-playfair);
+
+  --color-brand-cream: #FAF9F6;
+  --color-brand-terracotta: #E07A5F;
+  --color-brand-sage: #81B29A;
+  --color-brand-yellow: #F2CC8F;
+  --color-brand-dark: #2D3748;
+}
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #FAF9F6;
+  --foreground: #2D3748;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
+  background-image: url("https://www.transparenttextures.com/patterns/rice-paper-2.png");
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-brand-sage);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-terracotta);
+}
+
+/* Utilities */
+@layer utilities {
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+  }
 }
